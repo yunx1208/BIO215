@@ -1,0 +1,31 @@
+"feature","description","summary","summary_meaning","scale","required_primary","required_compact"
+"radius_mean","Mean distance from the centre to the perimeter","mean","Mean","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"texture_mean","Variation in image grey-scale values","mean","Mean","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"perimeter_mean","Nuclear perimeter","mean","Mean","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"area_mean","Nuclear area","mean","Mean","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"smoothness_mean","Local variation in radius lengths","mean","Mean","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"compactness_mean","Perimeter squared / area - 1","mean","Mean","Use the original WDBC measurement scale; do not convert or invent units",TRUE,TRUE
+"concavity_mean","Severity of concave contour portions","mean","Mean","Use the original WDBC measurement scale; do not convert or invent units",TRUE,TRUE
+"concave_points_mean","Number of concave contour portions","mean","Mean","Use the original WDBC measurement scale; do not convert or invent units",TRUE,TRUE
+"symmetry_mean","Nuclear symmetry","mean","Mean","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"fractal_dimension_mean","Contour complexity","mean","Mean","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"radius_se","Mean distance from the centre to the perimeter","se","Standard error","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"texture_se","Variation in image grey-scale values","se","Standard error","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"perimeter_se","Nuclear perimeter","se","Standard error","Use the original WDBC measurement scale; do not convert or invent units",TRUE,TRUE
+"area_se","Nuclear area","se","Standard error","Use the original WDBC measurement scale; do not convert or invent units",TRUE,TRUE
+"smoothness_se","Local variation in radius lengths","se","Standard error","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"compactness_se","Perimeter squared / area - 1","se","Standard error","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"concavity_se","Severity of concave contour portions","se","Standard error","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"concave_points_se","Number of concave contour portions","se","Standard error","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"symmetry_se","Nuclear symmetry","se","Standard error","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"fractal_dimension_se","Contour complexity","se","Standard error","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"radius_worst","Mean distance from the centre to the perimeter","worst","Mean of the three largest values","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"texture_worst","Variation in image grey-scale values","worst","Mean of the three largest values","Use the original WDBC measurement scale; do not convert or invent units",TRUE,TRUE
+"perimeter_worst","Nuclear perimeter","worst","Mean of the three largest values","Use the original WDBC measurement scale; do not convert or invent units",TRUE,TRUE
+"area_worst","Nuclear area","worst","Mean of the three largest values","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"smoothness_worst","Local variation in radius lengths","worst","Mean of the three largest values","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"compactness_worst","Perimeter squared / area - 1","worst","Mean of the three largest values","Use the original WDBC measurement scale; do not convert or invent units",TRUE,TRUE
+"concavity_worst","Severity of concave contour portions","worst","Mean of the three largest values","Use the original WDBC measurement scale; do not convert or invent units",TRUE,TRUE
+"concave_points_worst","Number of concave contour portions","worst","Mean of the three largest values","Use the original WDBC measurement scale; do not convert or invent units",TRUE,TRUE
+"symmetry_worst","Nuclear symmetry","worst","Mean of the three largest values","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE
+"fractal_dimension_worst","Contour complexity","worst","Mean of the three largest values","Use the original WDBC measurement scale; do not convert or invent units",TRUE,FALSE

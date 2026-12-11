@@ -1,0 +1,11 @@
+Data attribution
+Wisconsin Diagnostic Breast Cancer (WDBC), supplied through Kaggle:
+https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data
+Original dataset: Wolberg, W., Mangasarian, O., Street, N., & Street, W.
+(1993). Breast Cancer Wisconsin (Diagnostic). UCI Machine Learning Repository.
+https://doi.org/10.24432/C5DW2B
+Data license: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+The included input examples and dictionary are derived from this dataset.
+Field-name spaces were changed to underscores and example rows were selected.
+This attribution is separate from the MIT license for the project code.
