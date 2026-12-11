@@ -1,0 +1,17 @@
+Package: breastmasspractice
+Title: Breast Mass Classification from Nuclear Measurements
+Version: 0.1.1
+Authors@R: c(person("A", role = "aut"),
+    person("B", role = c("aut", "cre"), email = "bio215@example.org"),
+    person("C", role = "aut"))
+Description: Classifies compatible breast-mass nuclear measurements as benign
+    or malignant using frozen ridge logistic models. Includes a 30-input
+    primary model, a 10-input secondary candidate, and example input tables.
+    Developed for BIO215 Group 34 as an educational research demonstration.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 3.5.0)
+URL: https://github.com/yunx1208/BIO215,
+    https://zhuochenli.shinyapps.io/BIO215_G34_BreastMass/
+BugReports: https://github.com/yunx1208/BIO215/issues
+Suggests: randomForest
