@@ -1,0 +1,24 @@
+ANALYSIS DECISIONS AND INTERPRETATION
+
+Research question: assess a compact-input classifier relative to full-feature
+classification of B/M nuclear-measurement records.
+
+Primary configuration and all training thresholds were chosen using training
+data only. The one-SE rule selected the full 30-input ridge model (lambda 10).
+The compact <=10-input comparator was selected from the same saved training-CV
+results by highest mean AUROC, yielding 10 inputs with lambda 0.1. It is a
+secondary usability candidate. Its independent test evaluation did not change
+the primary model, candidate fields, penalties, fitted weights or thresholds.
+
+The two comparison models were not treated as independently repeated studies.
+CV resamples overlap. The bootstrap compares fixed models on the same resampled
+test records; it does not cover all sources of uncertainty.
+
+The compact candidate did not meet the primary one-SE criterion. Similar
+observed test performance does not establish equivalence or non-inferiority.
+Fewer fields describe input convenience, not fewer clinical procedures.
+
+The OOF target of >=95% sensitivity is a documented design choice. The primary
+model did not attain that level on the held-out set. Test performance and errors
+are retained exactly, including false negatives. No threshold was altered to
+remove test errors. Model explanation was conducted after freezing selection.

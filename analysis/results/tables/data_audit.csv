@@ -1,0 +1,9 @@
+"item","value"
+"samples",569
+"measurement_features",30
+"benign",357
+"malignant",212
+"missing_measurements",0
+"duplicate_ids",0
+"duplicate_profiles",0
+"removed_empty_columns",1

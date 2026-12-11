@@ -1,0 +1,7 @@
+"input_row","predicted_class","predicted_label","malignancy_score","decision_threshold","outside_training_range"
+1,"B","Benign",0.10736866931695,0.460631700444263,""
+2,"M","Malignant",0.994573945209545,0.460631700444263,""
+3,"B","Benign",0.0328346253115917,0.460631700444263,""
+4,"M","Malignant",0.999727596932617,0.460631700444263,""
+5,"B","Benign",0.000791885327386821,0.460631700444263,""
+6,"M","Malignant",0.979455962479518,0.460631700444263,""

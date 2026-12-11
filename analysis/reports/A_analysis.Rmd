@@ -1,0 +1,178 @@
+---
+title: "Breast Mass Classification from Nuclear Measurements"
+subtitle: "Student A: reproducible modelling, evaluation and interpretation"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+    self_contained: true
+    mathjax: null
+params:
+  project_root: null
+---
+
+```{r setup, include=FALSE}
+
+# A-RMD.01  Load saved results ----
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, fig.align = "center", out.width = "100%")
+root <- params$project_root
+if (is.null(root)) {
+  candidates <- c(getwd(), dirname(getwd()))
+  valid <- candidates[file.exists(file.path(candidates, "BreastMass.Rproj"))]
+  if (!length(valid)) stop("Render from BreastMass.Rproj or set params$project_root.")
+  root <- valid[1]
+}
+root <- normalizePath(root, winslash = "/", mustWork = TRUE)
+tab <- function(n) utils::read.csv(file.path(root, "results/tables", paste0(n, ".csv")), check.names = FALSE)
+tbl <- function(x, digits = 4) knitr::kable(x, digits = digits, row.names = FALSE)
+fig <- function(n) knitr::include_graphics(file.path(root, "results/figures", paste0(n, ".png")))
+metrics <- tab("test_metrics")
+main <- subset(metrics, model == "Primary" & operating_point == "OOF_sensitivity95")
+compact <- subset(metrics, model == "Compact" & operating_point == "OOF_sensitivity95")
+training <- readRDS(file.path(root, "data/training_results.rds"))
+primary_model <- readRDS(file.path(root, "models/selected_model.rds"))
+compact_model <- readRDS(file.path(root, "models/compact_model.rds"))
+lc <- tab("local_case")
+fmt <- function(x, d = 3) formatC(x, digits = d, format = "f")
+```
+
+# Research question and scope
+
+Can a compact set of nuclear measurements retain the discrimination of a full-feature breast mass classifier? The prediction target is the dataset's benign (B) versus malignant (M) diagnosis label, with M treated as positive. Inputs are measurements derived from fine-needle aspirate images, not lifestyle questionnaires or unprocessed images. The software is an educational and research prototype for compatible measurement data.
+
+# Materials and methods
+
+## Dataset and audit
+
+The supplied Kaggle file is the Wisconsin Diagnostic Breast Cancer (WDBC) dataset: 569 records, 30 measurement columns, an identifier and a diagnosis label. A completely empty export column was removed. Spaces in feature names were converted to underscores. No measurement values were imputed or removed. IDs were retained for traceability and excluded from predictors, together with diagnosis and the derived binary outcome.
+
+```{r audit}
+
+# A-RMD.02  Display the data audit ----
+tbl(tab("data_audit"))
+```
+
+Ten nuclear characteristics each have mean, standard-error and "worst" summaries. "Worst" denotes the mean of the three largest values; it is a measurement summary, not a clinical severity class. Values must follow the original dataset's measurement conventions. The data do not establish population screening prevalence or prospective clinical utility.
+
+## Fixed split and training-only selection
+
+A fixed class-stratified split (seed 2152026; floor of 20% within each class reserved for testing) produced 456 training and 113 test records. No ID or identical measurement profile overlaps the split. The test set was excluded from feature ranking, standardisation, model selection and threshold selection.
+
+```{r split}
+
+# A-RMD.03  Display the split and workflow ----
+tbl(tab("split_summary"))
+fig("fig01_workflow")
+```
+
+On the training set, three repeats of five-fold stratified cross-validation compared 20 configurations: random forests and ridge logistic regression using 3, 5, 8, 10 or all 30 inputs, with ridge penalties lambda = 0.1, 1 or 10. Every configuration used identical folds. For compact candidates, single-feature AUROC was converted to direction-independent discrimination, max(AUC, 1-AUC). Features were ranked by that score, then greedily filtered to avoid absolute Spearman correlations of 0.95 or higher with already retained features. Ranking and correlation filtering were re-estimated within every training fold. Full-feature models retained all 30 measurements. Fold-specific means and standard deviations were used for ridge standardisation.
+
+Ridge logistic models minimised summed binary log loss plus lambda/2 times the sum of squared slopes, leaving the intercept unpenalised. BFGS optimisation used an analytic gradient, maximum 1,000 iterations and relative tolerance 1e-10. Random forests used 500 trees, mtry = floor(sqrt(p)) and terminal node size 3.
+
+The primary selection rule chose the smallest feature count within one resample SE of the best mean cross-validation AUROC; ties within that count favoured higher AUROC, then lower Brier score. The SE is a model-selection heuristic: resamples overlap and are not independent experimental replications. A separate compact candidate was chosen by highest training-only CV AUROC among configurations using at most ten inputs. It is a secondary usability candidate and was not promoted based on its test performance.
+
+Each model was refitted on all training records. Its operating threshold was the largest value achieving at least 95% sensitivity on training out-of-fold (OOF) predictions, averaged across repeats for each record. This target is a design choice, not a clinical recommendation or a guarantee for new samples. Hyperparameter selection and threshold construction share the training resamples; the OOF threshold sensitivity is not an unbiased final-performance estimate.
+
+## Evaluation and uncertainty
+
+Frozen models were evaluated on the same held-out samples using AUROC, precision-recall area, accuracy, sensitivity, specificity, precision, F1, balanced accuracy, Brier score and confusion counts. PR area was calculated as stepwise average precision (AP), grouping tied scores. Both frozen OOF thresholds and the conventional 0.5 threshold are reported. The no-skill AP reference is the test-set malignant fraction, `r fmt(42/113)`.
+
+Wilson 95% intervals quantify selected classification rates. Class-stratified, paired bootstrap resampling of the test set (2,000 replicates; seed 215440) quantifies discrimination uncertainty and compact-minus-primary differences. These intervals condition on the fitted models and this internal sample; they do not include retraining or external-population uncertainty. A five-bin reliability plot and Brier score describe score behaviour without treating scores as validated individual diagnostic probabilities.
+
+## Interpretation
+
+Primary-model permutation importance measured the decrease in test AUROC over 30 independent shuffles per feature. The shuffle SD is descriptive, not a population confidence interval. Post-fit importance was not used to retune the model. Monte Carlo SHAP used fastshap, 128 simulations, a fixed random sample of 100 training background records and all 113 held-out records. Additivity adjustment was enabled and checked. The compact model was explained separately. Correlated features can share or redistribute importance, and marginal feature substitutions can be unlike real samples; neither importance method establishes biological causation. The largest absolute test-score error was selected as a transparent local case.
+
+# Results
+
+## Training comparison and model choice
+
+The primary model is **`r primary_model$family` with `r length(primary_model$features)` inputs**, lambda = `r primary_model$parameters$lambda`. Its mean CV AUROC was `r fmt(training$chosen$mean_AUROC, 4)`. The compact candidate uses **`r length(compact_model$features)` inputs**, with mean CV AUROC `r fmt(training$compact$mean_AUROC, 4)` and lambda = `r compact_model$parameters$lambda`.
+
+The compact candidate **`r if(compact_model$selection$meets_primary_oneSE_rule) 'met' else 'did not meet'`** the primary one-SE cutoff (`r fmt(training$cutoff, 4)`). The results therefore support reporting a performance-versus-input trade-off; they do not establish that ten inputs are an equivalent replacement. The reduction from 30 to ten inputs concerns data-entry fields, not the number of invasive procedures or laboratory tests.
+
+```{r cv}
+
+# A-RMD.04  Compare cross-validation results ----
+tbl(tab("cv_comparison")[, c("config_name", "k", "mean_AUROC", "se_AUROC", "mean_AUPRC_AP", "mean_Brier")])
+fig("fig02_cv_tradeoff")
+```
+
+```{r compact_inputs}
+
+# A-RMD.05  List compact-model inputs ----
+tbl(tab("compact_features"))
+```
+
+## Held-out performance
+
+```{r performance}
+
+# A-RMD.06  Display held-out performance ----
+tbl(metrics[, c("model", "operating_point", "n_features", "threshold", "AUROC", "AUPRC_AP", "Accuracy", "Sensitivity", "Specificity", "Precision", "F1", "Brier")])
+fig("fig03_roc_pr")
+```
+
+At its frozen threshold `r fmt(main$threshold, 4)`, the primary model correctly classified `r main$TP + main$TN` of 113 samples: `r main$TP` true positives, `r main$FN` false negatives, `r main$TN` true negatives and `r main$FP` false positives. Sensitivity was `r fmt(main$Sensitivity)` and specificity `r fmt(main$Specificity)`. High AUROC therefore coexisted with missed malignant cases. The training target of 95% sensitivity was not guaranteed on the test set.
+
+```{r uncertainty}
+
+# A-RMD.07  Display uncertainty and score reliability ----
+tbl(tab("test_rate_intervals"))
+tbl(tab("test_bootstrap_intervals"))
+fig("fig04_errors_calibration")
+```
+
+The compact-minus-primary test AUROC difference was `r fmt(compact$AUROC-main$AUROC, 4)`. These two models were fixed before this compact comparison. The small internal test set does not justify a claim of clinical equivalence or broad generalisability. Zero observed false positives, if present, also does not imply a zero false-positive rate in the population.
+
+## Global and local model explanations
+
+```{r importance}
+
+# A-RMD.08  Display global feature contributions ----
+fig("fig05_permutation")
+fig("fig06_shap")
+tbl(head(tab("shap_importance"), 10))
+```
+
+Nuclear size, contour irregularity and texture measurements contributed to model predictions. In particular, the largest average absolute SHAP contributions included `r paste(head(tab("shap_importance")$feature, 3), collapse = ', ')`. A SHAP magnitude describes the model's use of a measurement relative to its background; it is not an odds ratio, a causal effect, or evidence that changing that measurement would change disease status. Mean absolute contributions alone do not show direction; the accompanying scatter plot shows signed contributions and feature values.
+
+```{r local}
+
+# A-RMD.09  Display the prediction-error case ----
+fig("fig07_local_case")
+tbl(lc)
+tbl(tab("local_case_explanation"))
+tbl(tab("shap_checks"))
+```
+
+The selected local case (ID `r lc$id`) was actually `r lc$actual` but predicted `r lc$predicted_class` at a score of `r fmt(lc$score, 4)`. The baseline plus all SHAP contributions reconstructs this score within the recorded numerical error. Figure 7 shows only the largest twelve contributions; the table contains every contribution. This example demonstrates an error mechanism rather than validating a clinical explanation.
+
+```{r compact_explanation}
+
+# A-RMD.10  Display compact-model contributions ----
+fig("fig08_compact_shap")
+tbl(tab("compact_shap_importance"))
+```
+
+# Reproducibility and team integration
+
+Open `BreastMass.Rproj` and run `source("run_analysis.R", encoding = "UTF-8")` from its Console. The scripts contain all seeds, data checks, fold-specific selection, training, evaluation and interpretation. Reports only read saved results. The source checksum, split manifest, package versions, complete OOF predictions, model files and test predictions are retained.
+
+The `handoff` directory contains both frozen models, a shared prediction API, full database, data dictionary, model specification and primary/compact CSV templates, examples and expected outputs. `predict_class(bundle, newdata)` returns B/M class labels; `predict_details()` supplies supplementary scores and range flags. The local Shiny website and R package load the same frozen bundles and preprocessing. The primary model is the default; the compact mode must be labelled as a secondary model. The locally revised R package, Shiny source and complete six-section working report are supplied in the group revision delivery. External validation has not been performed; public GitHub installation and revised website deployment still require account-owner verification.
+
+```{r checks}
+
+# A-RMD.11  Display interface checks and package versions ----
+tbl(tab("integration_checks"))
+tbl(tab("package_versions"))
+```
+
+# Sources
+
+1. Wolberg, W., Mangasarian, O., Street, N. and Street, W. Wisconsin Diagnostic Breast Cancer dataset. UCI. <https://doi.org/10.24432/C5DW2B>. Supplied through the Kaggle mirror: <https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data>.
+2. Breiman, L. (2001). Random forests. *Machine Learning* 45, 5-32. <https://doi.org/10.1023/A:1010933404324>.
+3. Strumbelj, E. and Kononenko, I. (2014). Explaining prediction models and individual predictions with feature contributions. *Knowledge and Information Systems* 41, 647-665. <https://doi.org/10.1007/s10115-013-0679-x>.
+4. fastshap documentation: <https://bgreenwell.github.io/fastshap/reference/explain.html>.
+

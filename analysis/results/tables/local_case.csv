@@ -1,0 +1,2 @@
+"id","actual","score","predicted_class","threshold","baseline","shap_sum","note"
+881094802,"M",0.4099531746362,"B",0.460631700444263,0.373347210331624,0.036605966242613,"Largest absolute probability-score error in held-out test set"

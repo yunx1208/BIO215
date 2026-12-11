@@ -1,0 +1,3 @@
+"model","config_name","features","threshold","oof_sensitivity"
+"Primary","Ridge_30_lambda10",30,0.460631700444263,0.952941176470588
+"Compact","Ridge_10_lambda0.1",10,0.315349246705635,0.952941176470588

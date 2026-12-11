@@ -1,0 +1,11 @@
+"feature","input_order"
+"perimeter_worst",1
+"concave_points_worst",2
+"concave_points_mean",3
+"concavity_mean",4
+"concavity_worst",5
+"area_se",6
+"compactness_mean",7
+"compactness_worst",8
+"perimeter_se",9
+"texture_worst",10

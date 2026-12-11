@@ -1,0 +1,61 @@
+---
+title: "Breast mass classification: project overview"
+output:
+  html_document:
+    toc: true
+    self_contained: true
+    mathjax: null
+params:
+  project_root: null
+---
+
+```{r setup, include=FALSE}
+# W.01 Load the saved evaluation results ----
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+root <- params$project_root
+if (is.null(root)) root <- getwd()
+metrics <- read.csv(file.path(root, "results/tables/test_metrics.csv"))
+fixed <- subset(metrics, operating_point == "OOF_sensitivity95")
+```
+
+# Research question
+
+Can at most ten nuclear measurements retain the discrimination of a
+30-input breast-mass classifier? The outcome is the WDBC diagnosis label,
+benign (B) or malignant (M). Inputs are image-derived nuclear measurements,
+not symptoms or unprocessed images.
+
+# Analysis
+
+The fixed split contains 456 training and 113 test records. Feature ranking,
+standardisation, configuration selection and threshold selection use training
+data only. Repeated stratified cross-validation compares ridge logistic
+regression and random forests. The primary model and compact candidate are
+frozen before test evaluation.
+
+```{r results}
+# W.02 Summarise test performance at the frozen thresholds ----
+knitr::kable(fixed[, c("model", "n_features", "threshold", "AUROC", "AUPRC_AP",
+                      "Accuracy", "Sensitivity", "Specificity", "FN", "FP")],
+             digits = 4, row.names = FALSE)
+```
+
+Both models classify 110 of 113 test records correctly, with different errors.
+The compact candidate falls below the pre-specified training-CV selection
+cutoff, so preservation of full-model performance is not established.
+Permutation importance and SHAP describe model behaviour rather than
+biological causation. There is no external clinical validation.
+
+# Reproduction
+
+Open `BreastMass.Rproj` and run the following command. Generated results are
+written within this analysis directory; the original source CSV is retained.
+
+```{r run, eval=FALSE, echo=TRUE}
+# W.03 Run the analysis pipeline ----
+source("run_analysis.R", encoding = "UTF-8")
+```
+
+`reports/A_analysis.Rmd` contains the detailed analysis report.
+`models/` contains frozen bundles, `results/` contains tables and figures,
+and `handoff/` contains the shared API, dictionary and input examples.

@@ -1,0 +1,3 @@
+"split","n","benign","malignant","malignant_fraction"
+"train",456,286,170,0.37280701754386
+"test",113,71,42,0.371681415929204

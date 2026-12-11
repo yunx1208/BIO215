@@ -1,0 +1,23 @@
+DATA SOURCE AND PROJECT SCOPE
+
+Dataset: Wisconsin Diagnostic Breast Cancer (WDBC).
+User-supplied input: archive/data.csv, downloaded from Kaggle.
+Kaggle: https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data
+Original data and citation: https://doi.org/10.24432/C5DW2B
+Feature definitions:
+https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.names
+Creators: William H. Wolberg, Olvi L. Mangasarian, W. Nick Street and W. Street.
+The UCI dataset page lists the data under CC BY 4.0; retain source attribution.
+
+Source SHA256:
+1425d9affa78ba8e53afc81d0ef8a19069ee10c4b21fe89b3cf514071b12ee33
+
+Scope: classify B/M diagnosis labels from source-compatible numeric nuclear
+measurements; evaluate full-feature and compact candidates; explain model use.
+This dataset is not an annual screening cohort. Its class balance is not a
+population cancer prevalence estimate. There are no lifestyle, future incidence
+or treatment-effect targets in this analysis.
+
+Rows, labels and measurements remain intact. The entirely empty export column
+is removed in the normalised database; original archive/data.csv is preserved.
+

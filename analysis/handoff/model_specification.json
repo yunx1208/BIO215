@@ -1,0 +1,25 @@
+{
+  "project": "Breast mass classification from nuclear measurements",
+  "dataset": "WDBC, Kaggle uciml mirror",
+  "primary": {
+    "file": "selected_model.rds",
+    "family": "RidgeLogistic",
+    "n_features": 30,
+    "features": ["radius_mean", "texture_mean", "perimeter_mean", "area_mean", "smoothness_mean", "compactness_mean", "concavity_mean", "concave_points_mean", "symmetry_mean", "fractal_dimension_mean", "radius_se", "texture_se", "perimeter_se", "area_se", "smoothness_se", "compactness_se", "concavity_se", "concave_points_se", "symmetry_se", "fractal_dimension_se", "radius_worst", "texture_worst", "perimeter_worst", "area_worst", "smoothness_worst", "compactness_worst", "concavity_worst", "concave_points_worst", "symmetry_worst", "fractal_dimension_worst"],
+    "threshold": 0.4606
+  },
+  "compact": {
+    "file": "compact_model.rds",
+    "family": "RidgeLogistic",
+    "n_features": 10,
+    "features": ["perimeter_worst", "concave_points_worst", "concave_points_mean", "concavity_mean", "concavity_worst", "area_se", "compactness_mean", "compactness_worst", "perimeter_se", "texture_worst"],
+    "threshold": 0.3153,
+    "meets_primary_oneSE_rule": false
+  },
+  "labels": {
+    "B": "Benign",
+    "M": "Malignant"
+  },
+  "default_model": "primary",
+  "purpose": "Educational and research demonstration using compatible nuclear measurements; not a validated clinical diagnostic service"
+}
