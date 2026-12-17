@@ -1,9 +1,9 @@
 Package: breastmasspractice
 Title: Breast Mass Classification from Nuclear Measurements
 Version: 0.1.1
-Authors@R: c(person("A", role = "aut"),
+Authors@R: c(person("Keyi", "Zhao", role = "aut", email = "Keyi.Zhao24@student.xjtlu.edu.cn"),
     person("Yixing.Liu", role = c("aut", "cre"), email = "Yixing.Liu24@student.xjtlu.edu.cn"),
-    person("C", role = "aut"))
+    person("Zhuochen", "Li", role = "aut", email = "3337842019@qq.com"))
 Description: Classifies compatible breast-mass nuclear measurements as benign
     or malignant using frozen ridge logistic models. Includes a 30-input
     primary model, a 10-input secondary candidate, and example input tables.
